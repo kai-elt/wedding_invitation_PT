@@ -83,46 +83,100 @@
       padding: 86px 40px 70px;
     }
 
-    /* =======================================================
-       MENU NỔI
+  /* =======================================================
+       NÚT MENU GỌN GÀNG (GÓC TRÊN PHẢI)
     ======================================================= */
-    .menu-bar {
+.menu-toggle-btn {
       position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 820px;
-      background: rgba(246, 239, 230, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 14px 16px;
-      z-index: 100;
-      border-bottom: 1px solid rgba(88, 16, 24, 0.12);
+      bottom: 86px; /* Nằm ngay trên nút nhạc (24px + 50px + 12px khoảng cách) */
+      right: 24px;
+      width: 50px;  /* Cùng kích thước với nút nhạc cho thẳng hàng */
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(88, 16, 24, 0.92);
+      color: #f6e2b3;
+      border: 2px solid rgba(233, 209, 181, 0.65);
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 120;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .menu-bar ul {
+.menu-toggle-btn:hover {
+      transform: scale(1.06);
+      background: var(--burgundy-dark);
+    }
+
+    .menu-dropdown {
+      position: fixed;
+      bottom: 146px; /* Bung ngược lên trên nút menu */
+      right: 24px;
+      width: 190px;
+      background: rgba(246, 239, 230, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(229, 195, 126, 0.7);
+      border-radius: 14px;
+      padding: 8px;
+      z-index: 119;
+      box-shadow: 0 12px 30px rgba(62, 10, 16, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.96); /* Hiệu ứng trượt từ dưới lên */
+      transition: all 0.22s ease;
+    }
+
+    .menu-dropdown {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      width: 190px;
+      background: rgba(246, 239, 230, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(229, 195, 126, 0.7);
+      border-radius: 14px;
+      padding: 8px;
+      z-index: 119;
+      box-shadow: 0 12px 30px rgba(62, 10, 16, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(0.96);
+      transition: all 0.22s ease;
+    }
+
+.menu-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .menu-dropdown ul {
       list-style: none;
       display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .menu-bar a {
+    .menu-dropdown a {
+      display: block;
       color: var(--burgundy);
       text-decoration: none;
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 24px;
-      transition: all 0.25s ease;
+      padding: 9px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
     }
 
-    .menu-bar a:hover,
-    .menu-bar a.active {
+    .menu-dropdown a:hover,
+    .menu-dropdown a.active {
       background-color: var(--burgundy);
       color: #f8efe6;
     }
@@ -1012,10 +1066,15 @@
     }
 
     /* Responsive trên điện thoại */
-    @media (max-width: 640px) {
-      .content-layer { padding: 76px 16px 50px; }
+@media (max-width: 640px) {
+      .content-layer { padding: 36px 14px 50px; } /* Giảm khoảng trống phía trên vì đã bỏ thanh tab */
       .couple-names h1 { font-size: 38px; }
-      .burgundy-card { padding: 38px 20px; }
+      .burgundy-card {
+        padding: 40px 18px;
+        /* Thu nhỏ cụm hoa vàng & đẩy sát góc để không che chữ */
+        background-size: 125px 125px, 105px 105px, auto, auto;
+        background-position: top -12px right -12px, bottom -12px left -12px, center, center;
+      }
       .card-couple-name { font-size: 32px; }
       .family-grid { gap: 14px; }
       .family-col .parents { font-size: 16px; }
@@ -1040,8 +1099,9 @@
     <!-- Ảnh nền hoa xuyên suốt -->
     <div class="bg-watermark" aria-hidden="true"></div>
 
-    <!-- Menu điều hướng -->
-    <nav class="menu-bar">
+<!-- Nút mở menu & danh sách mục -->
+    <button id="menu-toggle" class="menu-toggle-btn" aria-label="Mở menu">☰</button>
+    <nav id="menu-dropdown" class="menu-dropdown">
       <ul>
         <li><a href="#home" class="active">Thiệp mời</a></li>
         <li><a href="#album">Album</a></li>
@@ -1432,10 +1492,34 @@
           submitBtn.textContent = 'Gửi lời chúc';
         }
       });
-
-      // 6. Active menu & hiệu ứng hiện dần
-      const navLinks = document.querySelectorAll('.menu-bar a');
+// 6. Nút mở/đóng menu, active mục đang xem & hiệu ứng hiện dần
+      const menuToggle = document.getElementById('menu-toggle');
+      const menuDropdown = document.getElementById('menu-dropdown');
+      const navLinks = document.querySelectorAll('.menu-dropdown a');
       const sections = document.querySelectorAll('section[id]');
+
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = menuDropdown.classList.toggle('open');
+        menuToggle.textContent = isOpen ? '✕' : '☰';
+      });
+
+      // Bấm chọn mục nào thì tự đóng menu
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menuDropdown.classList.remove('open');
+          menuToggle.textContent = '☰';
+        });
+      });
+
+      // Bấm ra ngoài cũng tự đóng menu
+      document.addEventListener('click', (e) => {
+        if (!menuDropdown.contains(e.target) && e.target !== menuToggle) {
+          menuDropdown.classList.remove('open');
+          menuToggle.textContent = '☰';
+        }
+      });
+
       window.addEventListener('scroll', () => {
         let current = 'home';
         sections.forEach(sec => {
