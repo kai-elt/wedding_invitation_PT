@@ -262,7 +262,7 @@
       display: block;
     }
 
-    /* Vạt trái phong bì có hoa văn ánh kim */
+/* Vạt trái phong bì: viền ép kim mảnh + nhành lá cổ điển */
     .envelope-front-left {
       position: absolute;
       bottom: 0;
@@ -272,12 +272,26 @@
       z-index: 3;
       border-radius: 0 0 0 6px;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cg fill='none' stroke='%23e5c37e' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M0,6 L210,140'/%3E%3Cpath d='M18,78 C42,84 58,104 62,130 M18,78 C34,104 34,132 18,158'/%3E%3Ccircle cx='46' cy='112' r='3' fill='%23f5dc9c'/%3E%3Ccircle cx='30' cy='142' r='2.2' fill='%23f5dc9c'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(135deg, #5d111a 0%, #440a11 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cdefs%3E%3ClinearGradient id='gl' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fff1c1'/%3E%3Cstop offset='100%25' stop-color='%23b8862b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23gl)' stroke-linecap='round'%3E%3Cpath d='M0,6 L210,140' stroke-width='1.5' opacity='0.65'/%3E%3Cpath d='M0,16 L198,142' stroke-width='0.7' opacity='0.35'/%3E%3Cg opacity='0.55' stroke-width='1.1'%3E%3Cpath d='M22,82 Q44,125 22,192'/%3E%3Cpath d='M32,102 Q48,96 52,106 Q40,112 32,102 Z' fill='%23e5be67' fill-opacity='0.25'/%3E%3Cpath d='M36,128 Q54,122 58,134 Q44,140 36,128 Z' fill='%23e5be67' fill-opacity='0.25'/%3E%3Cpath d='M33,156 Q49,152 51,164 Q39,168 33,156 Z' fill='%23e5be67' fill-opacity='0.25'/%3E%3Ccircle cx='28' cy='74' r='2' fill='%23fff1c1'/%3E%3Ccircle cx='44' cy='88' r='1.5' fill='%23fff1c1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #5e111a 0%, #420910 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
     }
 
-    /* Vạt phải phong bì có hoa văn ánh kim */
+/* Vạt trái & phải: chỉ giữ đường viền ép kim mảnh để nhường chỗ cho Rồng - Phụng */
+    .envelope-front-left {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 420px;
+      height: 270px;
+      z-index: 3;
+      border-radius: 0 0 0 6px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cpath d='M0,6 L210,140' fill='none' stroke='%23f5dc9c' stroke-width='1.5' opacity='0.65'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, #5e111a 0%, #420910 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
     .envelope-front-right {
       position: absolute;
       bottom: 0;
@@ -287,12 +301,12 @@
       z-index: 3;
       border-radius: 0 0 6px 0;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cg fill='none' stroke='%23e5c37e' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M420,6 L210,140'/%3E%3Cpath d='M402,78 C378,84 362,104 358,130 M402,78 C386,104 386,132 402,158'/%3E%3Ccircle cx='374' cy='112' r='3' fill='%23f5dc9c'/%3E%3Ccircle cx='390' cy='142' r='2.2' fill='%23f5dc9c'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(225deg, #530e16 0%, #3d080f 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cpath d='M420,6 L210,140' fill='none' stroke='%23f5dc9c' stroke-width='1.5' opacity='0.65'/%3E%3C/svg%3E"),
+        linear-gradient(225deg, #540e16 0%, #3b080e 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
     }
 
-    /* Vạt đáy phong bì có đường viền ép kim chữ V & hoa 5 cánh ánh vàng */
+    /* Vạt đáy phong bì: viền kép chữ V ép kim vàng */
     .envelope-bottom {
       position: absolute;
       bottom: 0;
@@ -302,32 +316,118 @@
       z-index: 4;
       border-radius: 0 0 6px 6px;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cdefs%3E%3ClinearGradient id='eg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fff2c2'/%3E%3Cstop offset='50%25' stop-color='%23e5be67'/%3E%3Cstop offset='100%25' stop-color='%23b5842c'/%3E%3C/linearGradient%3E%3Cg id='ep'%3E%3Cpath d='M0,0 C-5,-6 -9,-18 -4,-24 C-1,-28 4,-27 6,-22 C8,-15 4,-5 0,0 Z' fill='%232e070c' fill-opacity='0.4' stroke='url(%23eg)' stroke-width='1.2'/%3E%3C/g%3E%3Cg id='ef'%3E%3Cuse href='%23ep'/%3E%3Cuse href='%23ep' transform='rotate(72)'/%3E%3Cuse href='%23ep' transform='rotate(144)'/%3E%3Cuse href='%23ep' transform='rotate(216)'/%3E%3Cuse href='%23ep' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%23fff2c2'/%3E%3C/g%3E%3C/defs%3E%3Cpath d='M0,270 L210,124 L420,270' fill='none' stroke='url(%23eg)' stroke-width='2.2' opacity='0.85'/%3E%3Cpath d='M16,270 L210,136 L404,270' fill='none' stroke='url(%23eg)' stroke-width='0.9' opacity='0.45'/%3E%3Cg opacity='0.75'%3E%3Cuse href='%23ef' transform='translate(72,248) scale(0.9)'/%3E%3Cuse href='%23ef' transform='translate(115,256) scale(0.55) rotate(20)'/%3E%3Cuse href='%23ef' transform='translate(348,248) scale(0.9) rotate(-15)'/%3E%3Cuse href='%23ef' transform='translate(305,256) scale(0.55) rotate(-30)'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(180deg, #68151f 0%, #4a0b12 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='270' viewBox='0 0 420 270'%3E%3Cdefs%3E%3ClinearGradient id='eg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fff4cc'/%3E%3Cstop offset='50%25' stop-color='%23e5be67'/%3E%3Cstop offset='100%25' stop-color='%23a67522'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,270 L210,124 L420,270' fill='none' stroke='url(%23eg)' stroke-width='2' opacity='0.88'/%3E%3Cpath d='M16,270 L210,136 L404,270' fill='none' stroke='url(%23eg)' stroke-width='0.9' opacity='0.45'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #68151f 0%, #480b12 100%);
       clip-path: polygon(0 100%, 50% 45%, 100% 100%);
     }
 
-    /* Dấu sáp trái tim vàng đồng to và nổi khối hơn */
-    .wax-seal {
+/* Họa tiết Phụng (trái) & Rồng (phải) vàng ánh kim */
+    .env-phoenix,
+    .env-dragon {
       position: absolute;
-      bottom: 118px;
+      bottom: 64px; /* Đẩy cao lên (cũ là 34px) để nằm gọn trong 2 vạt, không đè đường chéo */
+      width: 112px;
+      height: auto;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    .env-phoenix {
+      left: 14px;
+      /* Tăng sáng nhẹ để Phụng rực vàng đồng đều với Rồng */
+      filter: brightness(1.25) contrast(1.1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .env-dragon {
+      right: 14px;
+      /* Giữ Rồng sắc nét, vàng ánh kim nổi bật */
+      filter: brightness(1.05) contrast(1.15) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+    /* Chibi nhún nhảy vẫy tay (đẩy cao lên chút để nhường chỗ cho Song Hỷ) */
+    .chibi-seal {
+      position: absolute;
+      bottom: 94px;
+      left: 50%;
+      width: 140px;
+      z-index: 7;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      animation: chibiHello 2.6s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .chibi-seal img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38));
+      transition: transform 0.3s ease;
+    }
+
+    .chibi-seal:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Chữ Song Hỷ vàng ánh kim nằm chính giữa dưới chibi */
+    .song-hy-gold {
+      position: absolute;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #fff0bd, #d9ab54 55%, #8f621e 100%);
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.42),
-        inset 0 0 0 4px rgba(143, 98, 30, 0.45),
-        inset 0 0 8px rgba(255, 255, 255, 0.6);
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #5c3908;
-      font-size: 24px;
-      border: 2px solid rgba(255, 240, 195, 0.75);
+      z-index: 6;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff6cf 0%, #f2cf78 35%, #c89432 70%, #fff0b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes chibiHello {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0) rotate(-2deg);
+      }
+      25% {
+        transform: translateX(-50%) translateY(-7px) rotate(2.5deg);
+      }
+      50% {
+        transform: translateX(-50%) translateY(0) rotate(-1.5deg);
+      }
+      75% {
+        transform: translateX(-50%) translateY(-5px) rotate(2deg);
+      }
+    }
+
+    .chibi-seal img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38));
+      transition: transform 0.3s ease;
+    }
+
+    .chibi-seal:hover img {
+      transform: scale(1.1);
+    }
+
+    @keyframes chibiHello {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0) rotate(-2deg);
+      }
+      25% {
+        transform: translateX(-50%) translateY(-7px) rotate(2.5deg);
+      }
+      50% {
+        transform: translateX(-50%) translateY(0) rotate(-1.5deg);
+      }
+      75% {
+        transform: translateX(-50%) translateY(-5px) rotate(2deg);
+      }
     }
 
     /* Tự động thu gọn vừa vặn trên màn hình điện thoại */
@@ -591,49 +691,61 @@
     }
 
     .date-showcase {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Chia đều 2 bên 50% - 50% để đường kẻ nằm chính giữa */
+      align-items: stretch;
       margin: 14px 0 18px;
     }
 
     .date-left {
-      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
       padding-right: 24px;
       border-right: 1px solid rgba(229, 195, 126, 0.45);
     }
 
-    .date-left .time-top {
-      font-size: 36px;
+    .date-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 24px; /* Đối xứng với padding-right bên trái */
+    }
+    .date-left .time-top,
+    .date-right .weekday {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
       color: #e6cbb0;
-      margin-bottom: 4px;
+      letter-spacing: 1px;
     }
 
-    .date-left .day-big {
+    .date-left .time-top {
+      font-size: 26px;
+    }
+
+    .date-right .weekday {
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .date-left .day-big,
+    .date-right .month-year {
+      height: 60px;
+      display: flex;
+      align-items: center;
       font-family: 'Playfair Display', serif;
-      font-size: 64px;
       line-height: 1;
       color: #fff;
     }
 
-    .date-right {
-      text-align: left;
-    }
-
-    .date-right .weekday {
-      font-size: 16px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #e6cbb0;
-      margin-bottom: 6px;
+    .date-left .day-big {
+      font-size: 32px;
     }
 
     .date-right .month-year {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      line-height: 1.3;
-      color: #fff;
+      font-size: 32px;
     }
 
     .lunar-date {
@@ -1117,7 +1229,7 @@
       <section id="home" class="hero-section">
         <div class="save-the-date">SAVE THE DATE</div>
 
-        <div class="envelope-container">
+<div class="envelope-container">
           <div class="envelope-back"></div>
           <div class="envelope-photo">
             <img src="img/Main1.jpg" alt="Ảnh cưới Xuân Phương - Thanh Thạnh" />
@@ -1125,9 +1237,19 @@
           <div class="envelope-front-left"></div>
           <div class="envelope-front-right"></div>
           <div class="envelope-bottom"></div>
-          <div class="wax-seal">♡</div>
-        </div>
 
+          <!-- Rồng Phụng vàng ánh kim 2 bên -->
+          <img src="img/phung-vang.png" alt="Phụng vàng" class="env-phoenix" />
+          <img src="img/rong-vang.png" alt="Rồng vàng" class="env-dragon" />
+
+          <!-- Chibi vẫy tay ở giữa -->
+          <div class="chibi-seal">
+            <img src="img/chibi.png" alt="Chibi Xuân Phương - Thanh Thạnh" />
+          </div>
+
+          <!-- Chữ Song Hỷ vàng ánh kim nằm ngay dưới chibi -->
+          <div class="song-hy-gold" aria-label="Song Hỷ">囍</div>
+        </div>
         <div class="couple-names">
           <span class="amp-bg">&amp;</span>
           <h1>Xuân Phương<br/>Thanh Thạnh</h1>
@@ -1140,18 +1262,18 @@
           <div class="family-grid">
             <div class="family-col">
               <h4>Nhà Trai</h4>
-              <div class="parents">Ông: Hồ Xuân Hiền<br/>Bà: Trần Thị Bình</div>
+              <div class="parents">Ông: HỒ XUÂN HIỀN<br/>Bà: TRẦN THỊ BÌNH</div>
               <div class="address">Thôn 7, Xã Nam Thành, Tỉnh Lâm Đồng</div>
             </div>
             <div class="family-col">
               <h4>Nhà Gái</h4>
-              <div class="parents">Ông: Trương Thanh Phong<br/>Bà: Ngô Thị Nga</div>
+              <div class="parents">Ông: TRƯƠNG THANH PHONG<br/>Bà: NGÔ THỊ NGA</div>
               <div class="address">Thôn 4, Xã Nam Thành, Tỉnh Lâm Đồng</div>
             </div>
           </div>
 
           <div class="announce-text">
-            Trân trọng báo tin<br/>Lễ Vu Quy của con chúng tôi
+            Lễ Vu Quy của con chúng tôi
           </div>
 
           <div class="card-couple-name">Xuân Phương</div>
@@ -1186,11 +1308,11 @@
           <div class="date-showcase">
             <div class="date-left">
               <div class="time-top">11:00</div>
-              <div class="day-big" id="display-day">16</div>
+              <div class="day-big" id="display-day">NGÀY 16</div>
             </div>
             <div class="date-right">
               <div class="weekday" id="display-weekday">THỨ BẢY</div>
-              <div class="month-year" id="display-month-year">THÁNG 01<br/>2027</div>
+              <div class="month-year" id="display-month-year">THÁNG 01</div>
             </div>
           </div>
 
@@ -1359,13 +1481,13 @@
         centeredSlides: true,
         slidesPerView: 'auto',
         loop: true,
-        roundLengths: true, // Làm tròn tọa độ pixel -> hết bị nhòe ảnh
+        roundLengths: true, 
         coverflowEffect: {
           rotate: 18,
           stretch: 0,
           depth: 150,
           modifier: 1,
-          slideShadows: false, // Tắt lớp bóng xám đục đè lên ảnh hai bên
+          slideShadows: false, 
         },
         navigation: {
           nextEl: '.swiper-button-next',
@@ -1378,16 +1500,15 @@
         }
       });
 
-      // 4. Đếm ngược & Tự động vẽ lịch tháng có trái tim
       const weddingDate = new Date(WEDDING_DATE_STR);
       const day = weddingDate.getDate();
       const month = weddingDate.getMonth();
       const year = weddingDate.getFullYear();
       const weekdays = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
 
-      document.getElementById('display-day').textContent = String(day).padStart(2, '0');
+      document.getElementById('display-day').textContent = `NGÀY ${String(day).padStart(2, '0')}`;
       document.getElementById('display-weekday').textContent = weekdays[weddingDate.getDay()];
-      document.getElementById('display-month-year').innerHTML = `THÁNG ${String(month + 1).padStart(2, '0')}<br/>${year}`;
+      document.getElementById('display-month-year').innerHTML = `THÁNG ${String(month + 1).padStart(2, '0')}`;
       document.getElementById('cal-header').textContent = `Tháng ${String(month + 1).padStart(2, '0')} / ${year}`;
 
       const calGrid = document.getElementById('cal-grid');
