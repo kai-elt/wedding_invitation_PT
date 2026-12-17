@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>💍 Happy Wedding Xuân Phương - Thanh Thạnh</title>
 
+  <!-- Fonts cổ điển sang trọng -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
 
+  <!-- Swiper CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
+  <!-- Fancybox 5 CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
 
   <style>
@@ -44,6 +46,9 @@
       font-variant-numeric: lining-nums tabular-nums;
     }
 
+    /* =======================================================
+       KHUNG THIỆP RỘNG 820PX (TO, THOÁNG, DỄ NHÌN)
+    ======================================================= */
     .wedding-wrapper {
       position: relative;
       max-width: 820px;
@@ -54,6 +59,7 @@
       overflow: hidden;
     }
 
+    /* Ảnh nền hoa xuyên suốt */
     .bg-watermark {
       position: fixed;
       top: 0;
@@ -64,7 +70,7 @@
       height: 100vh;
       z-index: 0;
       pointer-events: none;
-      background-image: url('./img/bg-sketch.png'); 
+      background-image: url('./img/bg-sketch.png'); /* Đổi thành .jpg nếu file của bạn là jpg */
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -77,11 +83,14 @@
       padding: 86px 40px 70px;
     }
 
+  /* =======================================================
+       NÚT MENU GỌN GÀNG (GÓC TRÊN PHẢI)
+    ======================================================= */
 .menu-toggle-btn {
       position: fixed;
-      bottom: 86px; 
+      bottom: 86px; /* Nằm ngay trên nút nhạc (24px + 50px + 12px khoảng cách) */
       right: 24px;
-      width: 50px; 
+      width: 50px;  /* Cùng kích thước với nút nhạc cho thẳng hàng */
       height: 50px;
       border-radius: 50%;
       background: rgba(88, 16, 24, 0.92);
@@ -104,7 +113,7 @@
 
     .menu-dropdown {
       position: fixed;
-      bottom: 146px; 
+      bottom: 146px; /* Bung ngược lên trên nút menu */
       right: 24px;
       width: 190px;
       background: rgba(246, 239, 230, 0.97);
@@ -117,7 +126,7 @@
       box-shadow: 0 12px 30px rgba(62, 10, 16, 0.22);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(10px) scale(0.96);
+      transform: translateY(10px) scale(0.96); /* Hiệu ứng trượt từ dưới lên */
       transition: all 0.22s ease;
     }
 
@@ -172,7 +181,9 @@
       color: #f8efe6;
     }
 
-
+    /* =======================================================
+       1. MỞ ĐẦU: SAVE THE DATE & PHONG BÌ SÁP
+    ======================================================= */
     .hero-section {
       text-align: center;
       padding: 12px 0 30px;
@@ -187,7 +198,9 @@
       font-weight: 600;
     }
 
-
+    /* =======================================================
+       PHONG BÌ CỠ LỚN + VIỀN ÉP KIM & HOA VĂN VÀNG ÁNH KIM
+    ======================================================= */
     .envelope-container {
       position: relative;
       width: 440px;
@@ -195,7 +208,7 @@
       margin: 0 auto 44px;
     }
 
-
+    /* Thân sau phong bì */
     .envelope-back {
       position: absolute;
       bottom: 0;
@@ -208,6 +221,7 @@
       box-shadow: 0 22px 45px rgba(62, 10, 16, 0.32);
     }
 
+    /* Nắp tam giác mở phía sau có viền vàng mảnh */
     .envelope-back::before {
       content: "";
       position: absolute;
@@ -221,6 +235,7 @@
       clip-path: polygon(0 100%, 50% 0, 100% 100%);
     }
 
+    /* Ảnh cưới lồng nghiêng to rõ hơn, có viền vàng nhẹ */
     .envelope-photo {
       position: absolute;
       top: 12px;
@@ -247,6 +262,7 @@
       display: block;
     }
 
+/* Vạt trái phong bì: viền ép kim mảnh + nhành lá cổ điển */
     .envelope-front-left {
       position: absolute;
       bottom: 0;
@@ -261,6 +277,7 @@
       clip-path: polygon(0 0, 52% 52%, 0 100%);
     }
 
+/* Vạt trái & phải: chỉ giữ đường viền ép kim mảnh để nhường chỗ cho Rồng - Phụng */
     .envelope-front-left {
       position: absolute;
       bottom: 0;
@@ -289,6 +306,7 @@
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
     }
 
+    /* Vạt đáy phong bì: viền kép chữ V ép kim vàng */
     .envelope-bottom {
       position: absolute;
       bottom: 0;
@@ -303,10 +321,11 @@
       clip-path: polygon(0 100%, 50% 45%, 100% 100%);
     }
 
+/* Họa tiết Phụng (trái) & Rồng (phải) vàng ánh kim */
     .env-phoenix,
     .env-dragon {
       position: absolute;
-      bottom: 64px; 
+      bottom: 64px; /* Đẩy cao lên (cũ là 34px) để nằm gọn trong 2 vạt, không đè đường chéo */
       width: 112px;
       height: auto;
       z-index: 5;
@@ -316,13 +335,16 @@
 
     .env-phoenix {
       left: 14px;
+      /* Tăng sáng nhẹ để Phụng rực vàng đồng đều với Rồng */
       filter: brightness(1.25) contrast(1.1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
     }
 
     .env-dragon {
       right: 14px;
+      /* Giữ Rồng sắc nét, vàng ánh kim nổi bật */
       filter: brightness(1.05) contrast(1.15) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
     }
+    /* Chibi nhún nhảy vẫy tay (đẩy cao lên chút để nhường chỗ cho Song Hỷ) */
     .chibi-seal {
       position: absolute;
       bottom: 94px;
@@ -347,6 +369,7 @@
       transform: scale(1.1);
     }
 
+    /* Chữ Song Hỷ vàng ánh kim nằm chính giữa dưới chibi */
     .song-hy-gold {
       position: absolute;
       bottom: 14px;
@@ -407,6 +430,7 @@
       }
     }
 
+    /* Tự động thu gọn vừa vặn trên màn hình điện thoại */
     @media (max-width: 520px) {
       .envelope-container {
         transform: scale(0.76);
@@ -439,15 +463,20 @@
       font-family: 'Playfair Display', serif;
       font-weight: 400;
       font-size: 50px;
-      line-height: 1.25;
+      line-height: 1.5;
       color: var(--burgundy);
     }
 
+    /* =======================================================
+       THẺ ĐỎ RƯỢU VANG CÓ VIỀN ÉP KIM & HOA ÁNH VÀNG
+    ======================================================= */
     .burgundy-card {
       position: relative;
       background-color: var(--burgundy);
       background-image:
+        /* Cụm hoa 5 cánh vàng ánh kim góc trên-phải */
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fff3c4'/%3E%3Cstop offset='45%25' stop-color='%23e5be67'/%3E%3Cstop offset='100%25' stop-color='%23a67724'/%3E%3C/linearGradient%3E%3Cg id='p'%3E%3Cpath d='M0,0 C-14,-16 -24,-46 -12,-62 C-4,-72 10,-70 16,-56 C22,-40 12,-14 0,0 Z' fill='%232e070c' fill-opacity='0.45' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M0,-2 C-5,-12 -9,-26 -3,-36 C1,-40 6,-36 6,-26 C6,-16 2,-6 0,-2 Z' fill='url(%23g)' opacity='0.9'/%3E%3C/g%3E%3Cg id='f'%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23fff3c4'/%3E%3C/g%3E%3C/defs%3E%3Cg opacity='0.82'%3E%3Cuse href='%23f' transform='translate(178,108) scale(1.05) rotate(18)'/%3E%3Cuse href='%23f' transform='translate(238,48) scale(0.72) rotate(-25)'/%3E%3Cuse href='%23f' transform='translate(88,52) scale(0.42) rotate(10)'/%3E%3Cuse href='%23f' transform='translate(242,188) scale(0.45) rotate(40)'/%3E%3C/g%3E%3C/svg%3E"),
+        /* Cụm hoa 5 cánh nhỏ hơn ở góc dưới-trái */
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 260 260'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fff3c4'/%3E%3Cstop offset='45%25' stop-color='%23e5be67'/%3E%3Cstop offset='100%25' stop-color='%23a67724'/%3E%3C/linearGradient%3E%3Cg id='p2'%3E%3Cpath d='M0,0 C-14,-16 -24,-46 -12,-62 C-4,-72 10,-70 16,-56 C22,-40 12,-14 0,0 Z' fill='%232e070c' fill-opacity='0.45' stroke='url(%23g2)' stroke-width='2.2'/%3E%3Cpath d='M0,-2 C-5,-12 -9,-26 -3,-36 C1,-40 6,-36 6,-26 C6,-16 2,-6 0,-2 Z' fill='url(%23g2)' opacity='0.9'/%3E%3C/g%3E%3Cg id='f2'%3E%3Cuse href='%23p2'/%3E%3Cuse href='%23p2' transform='rotate(72)'/%3E%3Cuse href='%23p2' transform='rotate(144)'/%3E%3Cuse href='%23p2' transform='rotate(216)'/%3E%3Cuse href='%23p2' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23fff3c4'/%3E%3C/g%3E%3C/defs%3E%3Cg opacity='0.75'%3E%3Cuse href='%23f2' transform='translate(58,195) scale(0.88) rotate(-15)'/%3E%3Cuse href='%23f2' transform='translate(135,232) scale(0.45) rotate(25)'/%3E%3C/g%3E%3C/svg%3E"),
         radial-gradient(circle at 50% 0%, rgba(229, 195, 126, 0.14), transparent 65%),
         linear-gradient(160deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
@@ -463,6 +492,7 @@
       overflow: hidden;
     }
 
+    /* Khung viền mảnh ánh vàng lồng bên trong */
     .burgundy-card::before {
       content: "";
       position: absolute;
@@ -491,6 +521,7 @@
       border-bottom: 1px solid rgba(229, 195, 126, 0.45);
     }
 
+    /* Thông tin 2 bên gia đình */
     .family-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -566,6 +597,9 @@
       margin: 6px 0 14px;
     }
 
+    /* =======================================================
+       TIÊU ĐỀ MỤC CHUNG
+    ======================================================= */
     .section-block {
       margin: 56px 0;
       scroll-margin-top: 84px;
@@ -582,7 +616,9 @@
       margin-bottom: 26px;
     }
 
-
+    /* =======================================================
+       2. ALBUM ẢNH 3D COVERFLOW
+    ======================================================= */
     .swiper.myAlbum {
       width: 100%;
       padding: 20px 0 36px;
@@ -609,11 +645,12 @@
       object-fit: cover;
       display: block;
       cursor: pointer;
-      image-rendering: -webkit-optimize-contrast;
+      image-rendering: -webkit-optimize-contrast; /* Giữ ảnh sắc nét khi thu nhỏ */
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
 
+    /* Giữ ảnh ở giữa nét tuyệt đối, không bị mờ */
     .swiper-slide-active {
       opacity: 1 !important;
       filter: none !important;
@@ -642,6 +679,9 @@
       letter-spacing: 1px;
     }
 
+    /* =======================================================
+       3. THÔNG TIN TIỆC CƯỚI + ĐẾM NGƯỢC + LỊCH THÁNG
+    ======================================================= */
     .party-sub {
       font-size: 18px;
       letter-spacing: 1.5px;
@@ -652,7 +692,7 @@
 
     .date-showcase {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr; /* Chia đều 2 bên 50% - 50% để đường kẻ nằm chính giữa */
       align-items: stretch;
       margin: 14px 0 18px;
     }
@@ -669,7 +709,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-left: 24px; 
+      padding-left: 24px; /* Đối xứng với padding-right bên trái */
     }
     .date-left .time-top,
     .date-right .weekday {
@@ -751,6 +791,7 @@
       margin-bottom: 34px;
     }
 
+    /* Bảng lịch mini nền kem */
     .calendar-box {
       background: #f6efe6;
       color: var(--burgundy);
@@ -816,6 +857,9 @@
       transform: translateY(-2px);
     }
 
+    /* =======================================================
+       4. CHỈ ĐƯỜNG & BẢN ĐỒ
+    ======================================================= */
     .direction-link {
       display: inline-flex;
       align-items: center;
@@ -857,7 +901,9 @@
       display: block;
     }
 
-
+    /* =======================================================
+       5. LỊCH TRÌNH NGÀY CƯỚI (TIMELINE)
+    ======================================================= */
     .timeline {
       position: relative;
       max-width: 520px;
@@ -926,7 +972,9 @@
       color: #f8efe6;
     }
 
-
+    /* =======================================================
+       6. SỔ LƯU BÚT
+    ======================================================= */
     .guestbook-card {
       background: rgba(252, 249, 244, 0.92);
       border-radius: 16px;
@@ -1034,6 +1082,9 @@
       white-space: pre-line;
     }
 
+    /* =======================================================
+       HIỆU ỨNG CUỘN, NÚT NHẠC, HOA RƠI & RÈM MỞ ĐẦU
+    ======================================================= */
     .reveal {
       opacity: 0;
       transform: translateY(26px);
@@ -1191,13 +1242,16 @@
           <div class="envelope-front-right"></div>
           <div class="envelope-bottom"></div>
 
+          <!-- Rồng Phụng vàng ánh kim 2 bên -->
           <img src="img/phung-vang.png" alt="Phụng vàng" class="env-phoenix" />
           <img src="img/rong-vang.png" alt="Rồng vàng" class="env-dragon" />
 
+          <!-- Chibi vẫy tay ở giữa -->
           <div class="chibi-seal">
             <img src="img/chibi.png" alt="Chibi Xuân Phương - Thanh Thạnh" />
           </div>
 
+          <!-- Chữ Song Hỷ vàng ánh kim nằm ngay dưới chibi -->
           <div class="song-hy-gold" aria-label="Song Hỷ">囍</div>
         </div>
         <div class="couple-names">
@@ -1205,17 +1259,18 @@
           <h1>Xuân Phương<br/>Thanh Thạnh</h1>
         </div>
 
+        <!-- THẺ THÔNG TIN LỄ CƯỚI -->
         <div class="burgundy-card reveal">
           <div class="card-title">Thông Tin Lễ Cưới</div>
 
           <div class="family-grid">
             <div class="family-col">
-              <h4>Nhà Gái</h4>
+              <h4>Nhà Trai</h4>
               <div class="parents">Ông: HỒ XUÂN HIỀN<br/>Bà: TRẦN THỊ BÌNH</div>
               <div class="address">Thôn 7, Xã Nam Thành, Tỉnh Lâm Đồng</div>
             </div>
             <div class="family-col">
-              <h4>Nhà Trai</h4>
+              <h4>Nhà Gái</h4>
               <div class="parents">Ông: TRƯƠNG THANH PHONG<br/>Bà: NGÔ THỊ NGA</div>
               <div class="address">Thôn 4, Xã Nam Thành, Tỉnh Lâm Đồng</div>
             </div>
@@ -1233,20 +1288,28 @@
         </div>
       </section>
 
+      <!-- 2. ALBUM ẢNH 3D COVERFLOW -->
       <section id="album" class="section-block reveal">
         <h2 class="section-title">Album Ảnh</h2>
         <div class="swiper myAlbum">
         <div class="swiper-wrapper">
-            <div class="swiper-slide"><a data-fancybox="gallery" href="img/album1.jpg"><img src="img/album1.jpg" alt="Ảnh 1" loading="lazy" decoding="async"></a></div>
-            <div class="swiper-slide"><a data-fancybox="gallery" href="img/album2.jpg"><img src="img/album2.jpg" alt="Ảnh 2" loading="lazy" decoding="async"></a></div>
-            <div class="swiper-slide"><a data-fancybox="gallery" href="img/album3.jpg"><img src="img/album3.jpg" alt="Ảnh 3" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/1.jpg"><img src="img/1.jpg" alt="Ảnh 1" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/2.jpg"><img src="img/2.jpg" alt="Ảnh 2" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/3.jpg"><img src="img/3.jpg" alt="Ảnh 3" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/4.jpg"><img src="img/4.jpg" alt="Ảnh 4" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/5.jpg"><img src="img/5.jpg" alt="Ảnh 5" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/6.jpg"><img src="img/6.jpg" alt="Ảnh 6" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/7.jpg"><img src="img/7.jpg" alt="Ảnh 7" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/8.jpg"><img src="img/8.jpg" alt="Ảnh 8" loading="lazy" decoding="async"></a></div>
+            <div class="swiper-slide"><a data-fancybox="gallery" href="img/9.jpg"><img src="img/9.jpg" alt="Ảnh 9" loading="lazy" decoding="async"></a></div>
         </div>
           <div class="swiper-button-next"></div>
           <div class="swiper-button-prev"></div>
         </div>
-        <div class="album-counter" id="album-counter">1 / 10</div>
+        <div class="album-counter" id="album-counter">1 / 9</div>
       </section>
 
+      <!-- 3. THÔNG TIN TIỆC CƯỚI + ĐẾM NGƯỢC + LỊCH THÁNG -->
       <section id="party" class="section-block reveal">
         <div class="burgundy-card">
           <div class="card-title">Thông Tin Tiệc Cưới</div>
@@ -1273,6 +1336,7 @@
           <div class="countdown-label">Cùng đếm ngược</div>
           <div class="countdown-timer" id="countdown">Đang tính...</div>
 
+          <!-- Lịch tháng tự động có trái tim -->
           <div class="calendar-box">
             <div class="calendar-header" id="cal-header">Tháng 01 / 2027</div>
             <div class="calendar-grid" id="cal-grid"></div>
@@ -1280,6 +1344,7 @@
         </div>
       </section>
 
+      <!-- 4. LỊCH TRÌNH NGÀY CƯỚI -->
       <section id="timeline" class="section-block reveal">
         <div class="burgundy-card">
           <div class="card-title">Lịch Trình Ngày Cưới</div>
@@ -1332,6 +1397,7 @@
         </div>
       </section>
 
+      <!-- 5. ĐỊA ĐIỂM & BẢN ĐỒ -->
       <section id="map" class="section-block reveal" style="text-align: center;">
         <a href="https://maps.app.goo.gl/fSv6VeSh6yE8Dh7Y9" target="_blank" class="direction-link">
           ➤ Chỉ đường trên Google Maps
@@ -1346,6 +1412,8 @@
           </div>
         </div>
       </section>
+
+      <!-- 6. SỔ LƯU BÚT -->
       <section id="guestbook" class="section-block reveal">
         <div class="guestbook-card">
           <h2 class="section-title" style="margin-bottom: 24px;">Sổ Lưu Bút</h2>
@@ -1365,6 +1433,7 @@
     </div>
   </div>
 
+  <!-- Nút phát nhạc -->
   <button id="audio-toggle" class="audio-toggle" aria-label="Bật/tắt nhạc">🎵</button>
 
   <!-- Scripts -->
@@ -1372,15 +1441,19 @@
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
 
   <script>
-
+    // ==========================================================
+    // CHỈNH NGÀY GIỜ CƯỚI CỦA BẠN TẠI ĐÂY (YYYY-MM-DDTHH:MM:SS)
+    // ==========================================================
     const WEDDING_DATE_STR = "2027-01-16T11:00:00";
 
     document.addEventListener('DOMContentLoaded', function () {
+      // 1. Mở rèm
       setTimeout(() => {
         const curtain = document.querySelector('.curtain');
         if (curtain) curtain.classList.add('open');
       }, 800);
 
+      // 2. Nhạc nền
       const audio = document.getElementById('wedding-audio');
       const audioToggle = document.getElementById('audio-toggle');
       let isPlaying = false;
@@ -1410,6 +1483,7 @@
         isPlaying = !isPlaying;
       });
 
+      // 3. Album 3D Coverflow
       const counterEl = document.getElementById('album-counter');
         new Swiper('.myAlbum', {
         effect: 'coverflow',
@@ -1431,7 +1505,7 @@
         },
         on: {
           slideChange: function () {
-            if (counterEl) counterEl.textContent = `${this.realIndex + 1} / 10`;
+            if (counterEl) counterEl.textContent = `${this.realIndex + 1} / 9`;
           }
         }
       });
@@ -1485,6 +1559,7 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
+      // 5. Sổ lưu bút kết nối Google Sheet
       const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzUzopR1iM8UuFGoEZigUNDCxeYmOcB8sMl8LWvyefm4k__tskKTZhAx59hVkYRRS3N/exec";
       const wishForm = document.getElementById('wish-form');
       const wishesList = document.getElementById('wishes-list');
@@ -1548,6 +1623,7 @@
           submitBtn.textContent = 'Gửi lời chúc';
         }
       });
+// 6. Nút mở/đóng menu, active mục đang xem & hiệu ứng hiện dần
       const menuToggle = document.getElementById('menu-toggle');
       const menuDropdown = document.getElementById('menu-dropdown');
       const navLinks = document.querySelectorAll('.menu-dropdown a');
@@ -1559,6 +1635,7 @@
         menuToggle.textContent = isOpen ? '✕' : '☰';
       });
 
+      // Bấm chọn mục nào thì tự đóng menu
       navLinks.forEach(link => {
         link.addEventListener('click', () => {
           menuDropdown.classList.remove('open');
@@ -1566,6 +1643,7 @@
         });
       });
 
+      // Bấm ra ngoài cũng tự đóng menu
       document.addEventListener('click', (e) => {
         if (!menuDropdown.contains(e.target) && e.target !== menuToggle) {
           menuDropdown.classList.remove('open');
@@ -1588,6 +1666,7 @@
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+      // 7. Hoa rơi nhẹ
       setInterval(() => {
         const flower = document.createElement('div');
         flower.className = 'flower';
